@@ -1,0 +1,97 @@
+<div class="card">
+  <!-- Controls -->
+  <div class="controls-grid">
+    <div class="field">
+      <label>Language</label>
+      <select [(ngModel)]="language">
+        <option>javascript</option>
+        <option>typescript</option>
+        <option>python</option>
+        <option>java</option>
+        <option>c</option>
+        <option>cpp</option>
+        <option>csharp</option>
+        <option>go</option>
+        <option>rust</option>
+        <option>php</option>
+        <option>ruby</option>
+        <option>kotlin</option>
+        <option>swift</option>
+        <option>sql</option>
+        <option>json</option>
+        <option>html</option>
+        <option>css</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Options</label>
+      <label class="checkbox">
+        <input type="checkbox" [(ngModel)]="auto">
+        Auto review as you type
+      </label>
+    </div>
+
+    <div class="field">
+      <label>Upload file</label>
+      <input type="file" (change)="onPickFile($event)">
+      <div class="hint" *ngIf="filename">Selected: {{ filename }}</div>
+    </div>
+
+    <div class="field actions">
+      <button class="btn primary" (click)="review()">Review</button>
+      <button class="btn ghost" (click)="clear()">Clear</button>
+      <button class="btn success" (click)="exportReport()">Export Report</button>
+    </div>
+  </div>
+
+  <!-- Two-column layout -->
+  <div class="grid">
+    <!-- Left: editor -->
+    <section class="pane">
+      <h2>Editor</h2>
+      <textarea class="codebox"
+                [(ngModel)]="code"
+                (ngModelChange)="onTyping()"
+                spellcheck="false"
+                placeholder="Paste your code here..."></textarea>
+    </section>
+
+    <!-- Right: analysis -->
+    <aside class="pane sticky">
+      <h2>📊 Analysis Summary</h2>
+      <p class="muted" *ngIf="!summary">Run <b>Review</b> to analyze your code.</p>
+      <p *ngIf="summary">{{ summary }}</p>
+
+      <div class="chips" *ngIf="summary">
+        <span class="chip">Language: {{ metrics.language }}</span>
+        <span class="chip">Lines: {{ metrics.lines }}</span>
+        <span class="chip">Complexity ≈ {{ metrics.approxComplexity }}</span>
+        <span class="chip" *ngIf="filename">File: {{ filename }}</span>
+      </div>
+
+      <div class="stack">
+        <div class="note error" *ngIf="errors.length">
+          <h3>❌ Errors ({{ errors.length }})</h3>
+          <ul>
+            <li *ngFor="let e of errors">Line {{ e.line }}: {{ e.message }}</li>
+          </ul>
+        </div>
+
+        <div class="note warn" *ngIf="warnings.length">
+          <h3>⚠️ Warnings ({{ warnings.length }})</h3>
+          <ul>
+            <li *ngFor="let w of warnings">Line {{ w.line }}: {{ w.message }}</li>
+          </ul>
+        </div>
+
+        <div class="note info" *ngIf="suggestions.length">
+          <h3>💡 Suggestions ({{ suggestions.length }})</h3>
+          <ul>
+            <li *ngFor="let s of suggestions">{{ s }}</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
